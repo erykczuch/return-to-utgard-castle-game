@@ -1,0 +1,53 @@
+[gd_scene load_steps=5 format=3 uid="uid://dmr17e5m8bffl"]
+
+[ext_resource type="Script" uid="uid://c5415lp7ti5pd" path="res://scripts/Menus_scripts/scoreboard.gd" id="1_23sr0"]
+[ext_resource type="Texture2D" uid="uid://2heibf8x2qxp" path="res://assets/Menu Backgrounds/backgroud_options.png" id="2_xpcsf"]
+[ext_resource type="Texture2D" uid="uid://bcntvslbkpltb" path="res://assets/ui/button_background.png" id="3_bwfhp"]
+[ext_resource type="Texture2D" uid="uid://fl1xjfh5uhby" path="res://assets/Menu Backgrounds/scoreboard.png" id="4_ac3y2"]
+
+[node name="Scoreboard" type="Node2D"]
+script = ExtResource("1_23sr0")
+
+[node name="BlackBackground" type="TextureRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_xpcsf")
+
+[node name="GoBackBackground" type="TextureRect" parent="."]
+offset_left = 348.0
+offset_top = 517.0
+offset_right = 804.0
+offset_bottom = 578.0
+texture = ExtResource("3_bwfhp")
+
+[node name="GoBackButton" type="Button" parent="GoBackBackground"]
+layout_mode = 0
+offset_right = 456.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 35
+text = "Go back"
+flat = true
+
+[node name="ScoreboardBackground" type="TextureRect" parent="."]
+offset_left = 200.0
+offset_top = 24.0
+offset_right = 983.0
+offset_bottom = 510.0
+texture = ExtResource("4_ac3y2")
+stretch_mode = 4
+
+[node name="ScoreboardLabel" type="Label" parent="ScoreboardBackground"]
+layout_mode = 0
+offset_left = 141.0
+offset_top = 105.0
+offset_right = 629.0
+offset_bottom = 412.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+
+[connection signal="pressed" from="GoBackBackground/GoBackButton" to="." method="_on_go_back_button_pressed"]

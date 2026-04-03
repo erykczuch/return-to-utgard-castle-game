@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3 uid="uid://63phr81reiue"]
+
+[ext_resource type="Script" uid="uid://bcbopdmqb0s6a" path="res://scripts/vendor.gd" id="1_ic8gk"]
+[ext_resource type="Texture2D" uid="uid://chfq3tgntdpws" path="res://assets/characters/vendor.png" id="2_hqqdt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4ra3w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_hqqdt")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md0e3"]
+size = Vector2(12, 27)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_md0e3"]
+radius = 4.1231055
+
+[node name="vendor" type="CharacterBody2D" groups=["vendor"]]
+motion_mode = 1
+script = ExtResource("1_ic8gk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_4ra3w")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_md0e3")
+
+[node name="DealDmgTimer" type="Timer" parent="."]
+
+[node name="ImmunityTimer" type="Timer" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_md0e3")
+debug_color = Color(0.9141957, 8.759797e-05, 0.71891576, 0.41960785)
+
+[node name="WalkingSoundTimer" type="Timer" parent="."]
+wait_time = 0.8
+autostart = true
+
+[connection signal="area_shape_entered" from="Area2D" to="." method="_on_area_shape_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_body_exited"]
+[connection signal="timeout" from="WalkingSoundTimer" to="." method="_on_walking_sound_timer_timeout"]

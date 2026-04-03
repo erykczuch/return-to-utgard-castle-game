@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://dwpwu2tweqsvx"]
+
+[ext_resource type="Texture2D" uid="uid://dyf7tmk1e4yrn" path="res://assets/Items/morphine.png" id="1_1c67o"]
+[ext_resource type="Script" uid="uid://b5e6abo6kpg7g" path="res://scripts/Items_scripts/morphine.gd" id="1_kgljk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qf2dl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kgljk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1c67o")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="morphine" type="Area2D"]
+collision_mask = 4
+script = ExtResource("1_kgljk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_qf2dl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_kgljk")
+
+[node name="price_text" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = 10.0
+offset_right = 19.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

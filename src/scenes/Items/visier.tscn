@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://b11tt3qo8a8g7"]
+
+[ext_resource type="Script" uid="uid://de6ttyg3v3bvq" path="res://scripts/Items_scripts/visier.gd" id="1_cae4s"]
+[ext_resource type="Texture2D" uid="uid://b7ndpqmvkrem3" path="res://assets/Items/visier.png" id="2_xiwoj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dugef"]
+size = Vector2(24, 13)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ejaj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_xiwoj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="visier" type="Area2D"]
+collision_mask = 4
+script = ExtResource("1_cae4s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_dugef")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_5ejaj")
+
+[node name="price_text" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = 10.0
+offset_right = 19.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

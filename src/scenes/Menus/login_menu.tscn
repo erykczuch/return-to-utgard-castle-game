@@ -1,0 +1,99 @@
+[gd_scene load_steps=4 format=3 uid="uid://ds4d2mt7u4rx8"]
+
+[ext_resource type="Script" uid="uid://b72cd2f2gu05f" path="res://scripts/Menus_scripts/login_menu.gd" id="1_1nnku"]
+[ext_resource type="Texture2D" uid="uid://rftak2xrstg2" path="res://assets/ui/button_background_2.png" id="2_pb0b0"]
+[ext_resource type="Texture2D" uid="uid://bcntvslbkpltb" path="res://assets/ui/button_background.png" id="3_owo4e"]
+
+[node name="Loginmenu" type="Node2D"]
+script = ExtResource("1_1nnku")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1164.0
+offset_bottom = 660.0
+color = Color(0, 0, 0, 1)
+
+[node name="User_name" type="LineEdit" parent="."]
+offset_left = 499.0
+offset_top = 244.0
+offset_right = 669.0
+offset_bottom = 306.0
+placeholder_text = "User name"
+
+[node name="Password" type="LineEdit" parent="."]
+offset_left = 499.0
+offset_top = 320.0
+offset_right = 669.0
+offset_bottom = 382.0
+placeholder_text = "Password"
+
+[node name="info" type="Label" parent="."]
+offset_left = 506.0
+offset_top = 95.0
+offset_right = 782.0
+offset_bottom = 180.0
+
+[node name="Log_inButtonBackground" type="Sprite2D" parent="."]
+position = Vector2(887, 307)
+texture = ExtResource("2_pb0b0")
+
+[node name="Log_in" type="Button" parent="Log_inButtonBackground"]
+offset_left = -113.0
+offset_top = -30.0
+offset_right = 114.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "log in"
+flat = true
+
+[node name="RegisterButtonBackground" type="Sprite2D" parent="."]
+position = Vector2(887, 224)
+texture = ExtResource("2_pb0b0")
+
+[node name="Add_user" type="Button" parent="RegisterButtonBackground"]
+offset_left = -113.0
+offset_top = -31.0
+offset_right = 114.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Register"
+flat = true
+
+[node name="Log_outButtonBackground" type="Sprite2D" parent="."]
+position = Vector2(887, 390)
+texture = ExtResource("2_pb0b0")
+
+[node name="Log_out" type="Button" parent="Log_outButtonBackground"]
+offset_left = -115.0
+offset_top = -30.0
+offset_right = 114.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "log out"
+flat = true
+
+[node name="QuitButtonBackground2" type="Sprite2D" parent="."]
+position = Vector2(258, 618)
+texture = ExtResource("3_owo4e")
+
+[node name="QuitButton" type="Button" parent="QuitButtonBackground2"]
+light_mask = 5
+visibility_layer = 5
+offset_left = -229.0
+offset_top = -31.0
+offset_right = 227.0
+offset_bottom = 30.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31801948, 0.3180198, 0.3180205, 1)
+theme_override_colors/font_pressed_color = Color(0.70380783, 0.70380783, 0.70380783, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 35
+text = "Quit"
+flat = true
+
+[connection signal="text_changed" from="Password" to="." method="_on_password_text_changed"]
+[connection signal="pressed" from="Log_inButtonBackground/Log_in" to="." method="_on_log_in_pressed"]
+[connection signal="pressed" from="RegisterButtonBackground/Add_user" to="." method="_on_add_user_pressed"]
+[connection signal="pressed" from="Log_outButtonBackground/Log_out" to="." method="_on_log_out_pressed"]
+[connection signal="pressed" from="QuitButtonBackground2/QuitButton" to="." method="_on_quit_button_pressed"]

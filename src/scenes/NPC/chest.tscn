@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://dh2f8lto4bt2j"]
+
+[ext_resource type="Script" uid="uid://dh3s0yipban5w" path="res://scripts/NPC/chest.gd" id="1_635ou"]
+[ext_resource type="Texture2D" uid="uid://dxb4bwuh1nftr" path="res://assets/mapa/decorative tiles/chest.png" id="2_635ou"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cbdln"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_635ou")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_6rdx4"]
+custom_solver_bias = 1.0
+points = PackedVector2Array(9, 4, 7, 2, -7, 2, -9, 4, -9, 10, -8, 11, -7, 12, 7, 12, 9, 10, 9, 6)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_md0e3"]
+radius = 4.1231055
+
+[node name="chest" type="CharacterBody2D" groups=["chest"]]
+script = ExtResource("1_635ou")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_cbdln")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -2)
+shape = SubResource("ConvexPolygonShape2D_6rdx4")
+
+[node name="DealDmgTimer" type="Timer" parent="."]
+
+[node name="ImmunityTimer" type="Timer" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_md0e3")
+debug_color = Color(0.9141957, 8.759797e-05, 0.71891576, 0.41960785)
+
+[connection signal="area_shape_entered" from="Area2D" to="." method="_on_area_shape_entered"]

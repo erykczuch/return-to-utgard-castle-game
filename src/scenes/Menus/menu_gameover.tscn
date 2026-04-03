@@ -1,0 +1,68 @@
+[gd_scene load_steps=4 format=3 uid="uid://enqor2x0x1wx"]
+
+[ext_resource type="Script" uid="uid://bpeigky86srm0" path="res://scripts/Menus_scripts/menu_gameover.gd" id="1_2hkgs"]
+[ext_resource type="Texture2D" uid="uid://cgywxcjfl4wwa" path="res://assets/Menu Backgrounds/Prototyp_glosariusz.png" id="2_4oslo"]
+[ext_resource type="Texture2D" uid="uid://rftak2xrstg2" path="res://assets/ui/button_background_2.png" id="3_4oslo"]
+
+[node name="Menugameover" type="Node2D"]
+script = ExtResource("1_2hkgs")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 1160.8889
+offset_bottom = 653.0
+texture = ExtResource("2_4oslo")
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1160.0
+offset_bottom = 652.0
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_left = 458.0
+offset_top = 189.0
+offset_right = 729.0
+offset_bottom = 263.0
+theme_override_font_sizes/normal_font_size = 52
+text = "YOU DIED"
+
+[node name="ReturnButtonBackground" type="Sprite2D" parent="."]
+position = Vector2(196, 566)
+texture = ExtResource("3_4oslo")
+
+[node name="Return_Button" type="Button" parent="ReturnButtonBackground"]
+top_level = true
+offset_left = 86.0
+offset_top = 541.0
+offset_right = 306.0
+offset_bottom = 593.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 24
+text = "Return"
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="StatsButtonBackground" type="Sprite2D" parent="."]
+position = Vector2(973, 566)
+texture = ExtResource("3_4oslo")
+
+[node name="Button" type="Button" parent="StatsButtonBackground"]
+offset_left = -114.0
+offset_top = -30.0
+offset_right = 113.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 24
+text = "Game Stats"
+flat = true
+
+[connection signal="pressed" from="ReturnButtonBackground/Return_Button" to="." method="_on_return_button_pressed"]
+[connection signal="pressed" from="StatsButtonBackground/Button" to="." method="_on_button_pressed"]

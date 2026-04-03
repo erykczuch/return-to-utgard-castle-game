@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b4xkyyubp3a1o"
+path="res://.godot/imported/Sword_hit_metal.wav-dc317fd078282ae85cd2ef77f873a488.sample"
+
+[deps]
+
+source_file="res://assets/SFX-Music/entity/taking dmg/Sword_hit_metal.wav"
+dest_files=["res://.godot/imported/Sword_hit_metal.wav-dc317fd078282ae85cd2ef77f873a488.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

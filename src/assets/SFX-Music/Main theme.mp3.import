@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://1r24uqpsfbdm"
+path="res://.godot/imported/Main theme.mp3-7addfb8e7433830d5c53245389f945e3.mp3str"
+
+[deps]
+
+source_file="res://assets/SFX-Music/Main theme.mp3"
+dest_files=["res://.godot/imported/Main theme.mp3-7addfb8e7433830d5c53245389f945e3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

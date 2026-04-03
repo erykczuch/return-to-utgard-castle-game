@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://dpsav3ry7ywhl"]
+
+[ext_resource type="Script" uid="uid://eigtkgrfanvk" path="res://scripts/Items_scripts/speed_shoes.gd" id="1_m2cs7"]
+[ext_resource type="Texture2D" uid="uid://droecm386yt6u" path="res://assets/Items/speed_shoes.png" id="2_mdwqf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6hvad"]
+size = Vector2(20, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7e7k7"]
+atlas = ExtResource("2_mdwqf")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_am200"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7e7k7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="speed_shoes" type="Area2D"]
+collision_mask = 4
+script = ExtResource("1_m2cs7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 0.5)
+shape = SubResource("RectangleShape2D_6hvad")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_am200")
+
+[node name="price_text" type="Label" parent="."]
+offset_left = -7.0
+offset_top = 10.0
+offset_right = 13.0
+offset_bottom = 33.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

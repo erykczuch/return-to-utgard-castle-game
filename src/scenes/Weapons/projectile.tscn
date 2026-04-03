@@ -1,0 +1,120 @@
+[gd_scene load_steps=19 format=3 uid="uid://d25n52e1p50r1"]
+
+[ext_resource type="Script" uid="uid://bpe5jb1rxw1yi" path="res://scripts/Weapons/projectile.gd" id="1_fqlhx"]
+[ext_resource type="Texture2D" uid="uid://cjwo5xlfrfp2a" path="res://assets/Weapons/fireball/fireball_1.png" id="2_jhwgi"]
+[ext_resource type="Texture2D" uid="uid://dfjixpk8x8sp4" path="res://assets/Weapons/fireball/fireball_2.png" id="3_r5u5y"]
+[ext_resource type="Texture2D" uid="uid://cfoajq1agd21o" path="res://assets/Weapons/fireball/fireball_3.png" id="4_gqarj"]
+[ext_resource type="Texture2D" uid="uid://406mtwljvwaw" path="res://assets/Weapons/fireball/fireball_4.png" id="5_eu42g"]
+[ext_resource type="Texture2D" uid="uid://dudg7djdj426d" path="res://assets/Weapons/magic_bolt/m_b1.png" id="6_jhwgi"]
+[ext_resource type="Texture2D" uid="uid://cyi8bpuc8jny4" path="res://assets/Weapons/magic_bolt/m_b2.png" id="7_gqarj"]
+[ext_resource type="Texture2D" uid="uid://di0qgdc0diqcy" path="res://assets/Weapons/magic_bolt/m_b3.png" id="8_eu42g"]
+[ext_resource type="Texture2D" uid="uid://r6y7rewuy6w3" path="res://assets/Weapons/lighting_strike/flying/l_s1.png" id="9_c8wne"]
+[ext_resource type="Texture2D" uid="uid://cuq6yts3bljav" path="res://assets/Weapons/lighting_strike/flying/l_s2.png" id="10_lxibd"]
+[ext_resource type="Texture2D" uid="uid://b7n1ramtfl5w4" path="res://assets/Weapons/lighting_strike/flying/l_s3.png" id="11_v6e1d"]
+[ext_resource type="Texture2D" uid="uid://b4cxa84w2yvby" path="res://assets/Weapons/lighting_strike/hit/l_s1.png" id="12_ykc88"]
+[ext_resource type="Texture2D" uid="uid://cg5xmdfrcgs15" path="res://assets/Weapons/lighting_strike/hit/l_s2.png" id="13_fkkl0"]
+[ext_resource type="Texture2D" uid="uid://cfbuaqpru2n5t" path="res://assets/Weapons/lighting_strike/hit/l_s3.png" id="14_4ms3v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6sh4u"]
+size = Vector2(16, 3)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_idmtr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jhwgi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_r5u5y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_gqarj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_eu42g")
+}],
+"loop": true,
+"name": &"fireball",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r5u5y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_jhwgi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_gqarj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_eu42g")
+}],
+"loop": true,
+"name": &"magic_bolt",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c8wne"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_c8wne")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_lxibd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_v6e1d")
+}],
+"loop": true,
+"name": &"lightning_strike_flying",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_ykc88")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_fkkl0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_4ms3v")
+}],
+"loop": true,
+"name": &"lightning_strike_hit",
+"speed": 5.0
+}]
+
+[node name="Projectile" type="CharacterBody2D"]
+top_level = true
+script = ExtResource("1_fqlhx")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_6sh4u")
+
+[node name="FireballSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_idmtr")
+animation = &"fireball"
+
+[node name="AliveTimer" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="MagicBoltSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_r5u5y")
+animation = &"magic_bolt"
+
+[node name="LightningStrikeSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_c8wne")
+animation = &"lightning_strike_hit"
+
+[node name="LightningTimer" type="Timer" parent="."]
+wait_time = 0.7
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="AliveTimer" to="." method="_on_alive_timer_timeout"]
+[connection signal="timeout" from="LightningTimer" to="." method="_on_lightning_timer_timeout"]

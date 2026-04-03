@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3 uid="uid://ceuanyj05ckhs"]
+
+[ext_resource type="Texture2D" uid="uid://dxe4pxg01hsxn" path="res://assets/Items/heart_container.png" id="1_ces7w"]
+[ext_resource type="Script" uid="uid://bh5t21x1em03p" path="res://scripts/Items_scripts/heart_container.gd" id="1_fnm80"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fnm80"]
+size = Vector2(12, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fusq8"]
+atlas = ExtResource("1_ces7w")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4e6dp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fusq8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="heart_container" type="Area2D"]
+collision_mask = 4
+script = ExtResource("1_fnm80")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_fnm80")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -3)
+sprite_frames = SubResource("SpriteFrames_4e6dp")
+
+[node name="price_text" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = 10.0
+offset_right = 19.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

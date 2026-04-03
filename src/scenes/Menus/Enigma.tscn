@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfpuvaiwtp4ok"]
+
+[ext_resource type="Script" uid="uid://doq4e4f3jwcnr" path="res://scripts/Menus_scripts/enigma.gd" id="1_vkifi"]
+
+[node name="Enigma" type="Node2D"]
+script = ExtResource("1_vkifi")

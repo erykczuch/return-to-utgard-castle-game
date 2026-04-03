@@ -1,0 +1,93 @@
+[gd_scene load_steps=7 format=3 uid="uid://vpk7c5cwvvr8"]
+
+[ext_resource type="Script" uid="uid://dw0g3rle5wiml" path="res://scripts/NPC/mimic.gd" id="1_kpb4w"]
+[ext_resource type="Texture2D" uid="uid://c35m467slgfsr" path="res://assets/characters/mimic.png" id="2_kpb4w"]
+[ext_resource type="Texture2D" uid="uid://cv0kwmp4hhpga" path="res://assets/ui/Bleed_icon.png" id="3_1tpoi"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1tpoi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kpb4w")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_6rdx4"]
+custom_solver_bias = 1.0
+points = PackedVector2Array(12, -7, 7, -11, -7, -11, -13, -5, -13, 2, -8, 8, -8, 16, 8, 16, 8, 8, 13, 2)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_md0e3"]
+radius = 9.055386
+
+[node name="mimic" type="CharacterBody2D" groups=["enemies"]]
+motion_mode = 1
+script = ExtResource("1_kpb4w")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1tpoi")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -2)
+shape = SubResource("ConvexPolygonShape2D_6rdx4")
+
+[node name="DealDmgTimer" type="Timer" parent="."]
+
+[node name="ImmunityTimer" type="Timer" parent="."]
+
+[node name="healingTimer" type="Timer" parent="."]
+process_callback = 0
+wait_time = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_md0e3")
+debug_color = Color(0.9141957, 8.759797e-05, 0.71891576, 0.41960785)
+
+[node name="health_bar_background" type="ColorRect" parent="."]
+offset_left = -9.0
+offset_top = -18.0
+offset_right = 9.0
+offset_bottom = -16.0
+color = Color(0.31061712, 0.31061712, 0.3106171, 1)
+
+[node name="health_bar" type="ColorRect" parent="."]
+offset_left = -9.0
+offset_top = -18.0
+offset_right = 9.0
+offset_bottom = -16.0
+color = Color(0.52551556, 0.01829037, 0.09933228, 1)
+
+[node name="Bleed_timer" type="Timer" parent="."]
+
+[node name="Bleed_icon" type="Sprite2D" parent="."]
+position = Vector2(0, -25)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_1tpoi")
+
+[node name="ParalyseTimer" type="Timer" parent="."]
+wait_time = 0.75
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_max_distance = 30.0
+simplify_epsilon = 0.309
+avoidance_enabled = true
+
+[node name="NavigationTimer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[node name="WalkingSoundTimer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[connection signal="area_shape_entered" from="Area2D" to="." method="_on_area_shape_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_body_exited"]
+[connection signal="timeout" from="healingTimer" to="." method="_on_healing_timer_timeout"]
+[connection signal="timeout" from="ParalyseTimer" to="." method="_on_paralyse_timer_timeout"]
+[connection signal="timeout" from="NavigationTimer" to="." method="_on_navigation_timer_timeout"]
+[connection signal="timeout" from="WalkingSoundTimer" to="." method="_on_walking_sound_timer_timeout"]

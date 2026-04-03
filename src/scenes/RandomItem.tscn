@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://rgsmc76lagim"]
+
+[ext_resource type="Script" uid="uid://bynpkylm3mbrk" path="res://scripts/random_item.gd" id="1_8ki5i"]
+
+[node name="RamdomItem" type="Area2D"]
+collision_mask = 4
+script = ExtResource("1_8ki5i")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]

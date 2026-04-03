@@ -1,0 +1,110 @@
+[gd_scene load_steps=6 format=3 uid="uid://bqaivcgchayga"]
+
+[ext_resource type="Script" uid="uid://b0wr7ujl8e3br" path="res://scripts/Menus_scripts/sound_menu.gd" id="1_26e6j"]
+[ext_resource type="Texture2D" uid="uid://2heibf8x2qxp" path="res://assets/Menu Backgrounds/backgroud_options.png" id="1_ughvm"]
+[ext_resource type="Texture2D" uid="uid://bcntvslbkpltb" path="res://assets/ui/button_background.png" id="3_p2g0d"]
+[ext_resource type="Script" uid="uid://c7i3mest5vw4l" path="res://scripts/music_slider.gd" id="4_p2g0d"]
+[ext_resource type="Script" uid="uid://dby732mlwrb0o" path="res://scripts/sound_slider.gd" id="5_7nlnn"]
+
+[node name="SoundMenu" type="Node2D"]
+script = ExtResource("1_26e6j")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_ughvm")
+metadata/_edit_use_anchors_ = true
+
+[node name="MusicTextBackground" type="TextureRect" parent="."]
+offset_left = 185.0
+offset_top = 131.0
+offset_right = 414.0
+offset_bottom = 193.0
+texture = ExtResource("3_p2g0d")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MusicText" type="Label" parent="MusicTextBackground"]
+light_mask = 5
+visibility_layer = 5
+layout_mode = 0
+offset_right = 229.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "Music"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SoundTextBackground" type="TextureRect" parent="."]
+offset_left = 186.0
+offset_top = 328.0
+offset_right = 415.0
+offset_bottom = 390.0
+texture = ExtResource("3_p2g0d")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SoundText" type="Label" parent="SoundTextBackground"]
+light_mask = 5
+visibility_layer = 5
+layout_mode = 0
+offset_right = 229.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "Sound"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GoBackButtonBackground" type="TextureRect" parent="."]
+offset_left = 347.0
+offset_top = 502.0
+offset_right = 805.0
+offset_bottom = 564.0
+texture = ExtResource("3_p2g0d")
+metadata/_edit_use_anchors_ = true
+
+[node name="GoBackButton" type="Button" parent="GoBackButtonBackground"]
+layout_mode = 0
+offset_right = 458.0
+offset_bottom = 62.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 35
+text = "Go back
+"
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="MusicSlider" type="HSlider" parent="."]
+offset_left = 503.0
+offset_top = 131.0
+offset_right = 967.0
+offset_bottom = 193.0
+max_value = 1.0
+step = 0.1
+value = 1.0
+script = ExtResource("4_p2g0d")
+metadata/_edit_use_anchors_ = true
+
+[node name="SoundSlider" type="HSlider" parent="."]
+offset_left = 504.0
+offset_top = 328.0
+offset_right = 967.0
+offset_bottom = 390.0
+max_value = 1.0
+step = 0.1
+value = 1.0
+script = ExtResource("5_7nlnn")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="GoBackButtonBackground/GoBackButton" to="." method="_on_go_back_button_pressed"]
+[connection signal="value_changed" from="MusicSlider" to="MusicSlider" method="_on_value_changed"]
+[connection signal="value_changed" from="SoundSlider" to="SoundSlider" method="_on_value_changed"]

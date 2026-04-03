@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://cmo7v1qrd2xbv"]
+
+[ext_resource type="Script" uid="uid://q7ycribspyvu" path="res://scripts/Items_scripts/big_heart.gd" id="1_dgndr"]
+[ext_resource type="Texture2D" uid="uid://cy2gso51b5tim" path="res://assets/Items/health_big.png" id="2_bfxyf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8omyo"]
+size = Vector2(22, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3qkd2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_bfxyf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="big_heart" type="Area2D"]
+collision_mask = 4
+script = ExtResource("1_dgndr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_8omyo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_3qkd2")
+
+[node name="price_text" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = 10.0
+offset_right = 19.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

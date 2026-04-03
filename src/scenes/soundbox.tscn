@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3 uid="uid://8egb6ujyd5sx"]
+
+[ext_resource type="AudioStream" uid="uid://1r24uqpsfbdm" path="res://assets/SFX-Music/Main theme.mp3" id="1_h7mcy"]
+[ext_resource type="Script" uid="uid://cgpiegoyoqkdr" path="res://scripts/soundbox.gd" id="1_k174o"]
+
+[node name="Soundbox" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k174o")
+
+[node name="music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_h7mcy")
+volume_db = -10.0
+autoplay = true
+bus = &"music"
+parameters/looping = true
+
+[node name="weaponsSound" type="AudioStreamPlayer" parent="."]
+volume_db = -11.303
+max_polyphony = 5
+bus = &"sound"
+
+[node name="playerwalkSound" type="AudioStreamPlayer" parent="."]
+volume_db = -11.303
+max_polyphony = 5
+bus = &"sound"
+
+[node name="playerhurtSound" type="AudioStreamPlayer" parent="."]
+volume_db = -11.303
+max_polyphony = 5
+bus = &"sound"
+
+[node name="enemyhurtSound" type="AudioStreamPlayer" parent="."]
+volume_db = -11.303
+max_polyphony = 5
+bus = &"sound"

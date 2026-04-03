@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cp6ynqhrfi1ff"
+path="res://.godot/imported/Sword_hit_flesh3.mp3-3cb2ac6edf031c7b9393de07b3c20110.mp3str"
+
+[deps]
+
+source_file="res://assets/SFX-Music/entity/taking dmg/Sword_hit_flesh3.mp3"
+dest_files=["res://.godot/imported/Sword_hit_flesh3.mp3-3cb2ac6edf031c7b9393de07b3c20110.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

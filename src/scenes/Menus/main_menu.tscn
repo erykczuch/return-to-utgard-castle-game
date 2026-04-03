@@ -1,0 +1,103 @@
+[gd_scene load_steps=6 format=3 uid="uid://dfx10lsdjwq60"]
+
+[ext_resource type="Script" uid="uid://611vvk0xq2e7" path="res://scripts/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="Texture2D" uid="uid://d0q5ayqwaofjr" path="res://assets/Menu Backgrounds/menu_spirite.png" id="2_xfgxo"]
+[ext_resource type="Texture2D" uid="uid://bcntvslbkpltb" path="res://assets/ui/button_background.png" id="3_iep04"]
+[ext_resource type="Texture2D" uid="uid://rftak2xrstg2" path="res://assets/ui/button_background_2.png" id="4_3b8pq"]
+[ext_resource type="Script" uid="uid://l3kc0ke2c28e" path="res://scripts/exit_game_button.gd" id="4_xfgxo"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_ekxnf")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_xfgxo")
+
+[node name="PlayButtonBackground2" type="Sprite2D" parent="."]
+position = Vector2(195.5, 426)
+scale = Vector2(0.7302632, 1)
+texture = ExtResource("3_iep04")
+
+[node name="OptionsButtonBackground2" type="Sprite2D" parent="."]
+position = Vector2(195.00002, 515)
+scale = Vector2(0.7280702, 1)
+texture = ExtResource("3_iep04")
+
+[node name="QuitButtonBackground2" type="Sprite2D" parent="."]
+position = Vector2(195, 598)
+scale = Vector2(0.7280702, 1)
+texture = ExtResource("3_iep04")
+
+[node name="LogButtonBackground" type="Sprite2D" parent="."]
+position = Vector2(996, 602)
+texture = ExtResource("4_3b8pq")
+
+[node name="LoginButton" type="Button" parent="LogButtonBackground"]
+offset_left = -113.0
+offset_top = -30.0
+offset_right = 113.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+text = "log in"
+flat = true
+
+[node name="QuitButton" type="Button" parent="."]
+light_mask = 5
+visibility_layer = 5
+offset_left = 29.0
+offset_top = 567.0
+offset_right = 361.0
+offset_bottom = 628.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31801948, 0.3180198, 0.3180205, 1)
+theme_override_colors/font_pressed_color = Color(0.70380783, 0.70380783, 0.70380783, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 35
+text = "Quit"
+flat = true
+script = ExtResource("4_xfgxo")
+
+[node name="OptionsButton" type="Button" parent="."]
+offset_left = 29.0
+offset_top = 485.0
+offset_right = 361.0
+offset_bottom = 546.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 35
+text = "Options"
+flat = true
+
+[node name="PlayButton" type="Button" parent="."]
+light_mask = 5
+visibility_layer = 5
+offset_left = 29.0
+offset_top = 396.0
+offset_right = 361.0
+offset_bottom = 457.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31801948, 0.3180198, 0.3180205, 1)
+theme_override_colors/font_pressed_color = Color(0.70380783, 0.70380783, 0.70380783, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 35
+text = "Play
+"
+flat = true
+
+[connection signal="pressed" from="LogButtonBackground/LoginButton" to="." method="_on_login_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="QuitButton" method="_on_pressed"]
+[connection signal="pressed" from="OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]

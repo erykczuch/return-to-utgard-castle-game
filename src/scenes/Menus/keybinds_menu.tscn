@@ -1,0 +1,260 @@
+[gd_scene load_steps=4 format=3 uid="uid://81kaa0dvcvjc"]
+
+[ext_resource type="Script" uid="uid://dth4gi4hpe0a2" path="res://scripts/Menus_scripts/keybinds_menu.gd" id="1_l1jld"]
+[ext_resource type="Texture2D" uid="uid://2heibf8x2qxp" path="res://assets/Menu Backgrounds/backgroud_options.png" id="2_q1a78"]
+[ext_resource type="Texture2D" uid="uid://bcntvslbkpltb" path="res://assets/ui/button_background.png" id="3_nn7ya"]
+
+[node name="KeybindsMenu" type="Node2D"]
+script = ExtResource("1_l1jld")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_top = 1.0
+offset_right = 1152.0
+offset_bottom = 649.0
+texture = ExtResource("2_q1a78")
+
+[node name="GoUpTextBackground" type="TextureRect" parent="."]
+offset_left = 297.0
+offset_top = 61.0
+offset_right = 526.0
+offset_bottom = 123.0
+texture = ExtResource("3_nn7ya")
+expand_mode = 1
+
+[node name="GoUpText" type="Label" parent="GoUpTextBackground"]
+light_mask = 5
+visibility_layer = 5
+layout_mode = 0
+offset_right = 229.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "Go up"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyBindGoUpBackground" type="TextureRect" parent="GoUpTextBackground"]
+layout_mode = 0
+offset_left = 329.0
+offset_right = 558.0
+offset_bottom = 62.0
+texture = ExtResource("3_nn7ya")
+expand_mode = 1
+
+[node name="KeyBindGoUp" type="Button" parent="GoUpTextBackground/KeyBindGoUpBackground"]
+light_mask = 5
+visibility_layer = 5
+layout_mode = 0
+offset_right = 229.0
+offset_bottom = 62.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 35
+flat = true
+
+[node name="GoDownTextBackground" type="TextureRect" parent="."]
+offset_left = 297.0
+offset_top = 154.0
+offset_right = 526.0
+offset_bottom = 216.0
+texture = ExtResource("3_nn7ya")
+expand_mode = 1
+
+[node name="GoDownText" type="Label" parent="GoDownTextBackground"]
+light_mask = 5
+visibility_layer = 5
+layout_mode = 0
+offset_right = 229.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "Go down
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyBindGoDownBackground" type="TextureRect" parent="GoDownTextBackground"]
+layout_mode = 0
+offset_left = 329.0
+offset_right = 558.0
+offset_bottom = 62.0
+texture = ExtResource("3_nn7ya")
+expand_mode = 1
+
+[node name="KeyBindGoDown" type="Button" parent="GoDownTextBackground/KeyBindGoDownBackground"]
+light_mask = 5
+visibility_layer = 5
+layout_mode = 0
+offset_right = 229.0
+offset_bottom = 62.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 35
+flat = true
+
+[node name="GoLeftTextBackground2" type="TextureRect" parent="."]
+offset_left = 297.0
+offset_top = 247.0
+offset_right = 526.0
+offset_bottom = 309.0
+texture = ExtResource("3_nn7ya")
+expand_mode = 1
+
+[node name="GoLeftText" type="Label" parent="GoLeftTextBackground2"]
+light_mask = 5
+visibility_layer = 5
+layout_mode = 0
+offset_right = 229.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "Go left
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyBindGoLeftBackground2" type="TextureRect" parent="GoLeftTextBackground2"]
+layout_mode = 0
+offset_left = 329.0
+offset_right = 558.0
+offset_bottom = 62.0
+texture = ExtResource("3_nn7ya")
+expand_mode = 1
+
+[node name="KeyBindGoLeft" type="Button" parent="GoLeftTextBackground2/KeyBindGoLeftBackground2"]
+light_mask = 5
+visibility_layer = 5
+layout_mode = 0
+offset_right = 229.0
+offset_bottom = 62.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 35
+flat = true
+
+[node name="GoRightTextBackground3" type="TextureRect" parent="."]
+offset_left = 297.0
+offset_top = 340.0
+offset_right = 526.0
+offset_bottom = 402.0
+texture = ExtResource("3_nn7ya")
+expand_mode = 1
+
+[node name="GoRightText" type="Label" parent="GoRightTextBackground3"]
+light_mask = 5
+visibility_layer = 5
+layout_mode = 0
+offset_right = 229.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "Go right"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyBindGoRightBackground2" type="TextureRect" parent="GoRightTextBackground3"]
+layout_mode = 0
+offset_left = 329.0
+offset_right = 558.0
+offset_bottom = 62.0
+texture = ExtResource("3_nn7ya")
+expand_mode = 1
+
+[node name="KeyBindGoRight" type="Button" parent="GoRightTextBackground3/KeyBindGoRightBackground2"]
+light_mask = 5
+visibility_layer = 5
+layout_mode = 0
+offset_right = 229.0
+offset_bottom = 62.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 35
+flat = true
+
+[node name="UseItemTextBackground4" type="TextureRect" parent="."]
+offset_left = 297.0
+offset_top = 433.0
+offset_right = 526.0
+offset_bottom = 495.0
+texture = ExtResource("3_nn7ya")
+expand_mode = 1
+
+[node name="UseItemText" type="Label" parent="UseItemTextBackground4"]
+light_mask = 5
+visibility_layer = 5
+layout_mode = 0
+offset_right = 229.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "Use item"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyBindUseItemBackground2" type="TextureRect" parent="UseItemTextBackground4"]
+layout_mode = 0
+offset_left = 329.0
+offset_right = 558.0
+offset_bottom = 62.0
+texture = ExtResource("3_nn7ya")
+expand_mode = 1
+
+[node name="KeyBindUseItem" type="Button" parent="UseItemTextBackground4/KeyBindUseItemBackground2"]
+light_mask = 5
+visibility_layer = 5
+layout_mode = 0
+offset_right = 229.0
+offset_bottom = 62.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 35
+flat = true
+
+[node name="GoBackButtonBackground" type="TextureRect" parent="."]
+offset_left = 347.0
+offset_top = 526.0
+offset_right = 805.0
+offset_bottom = 588.0
+texture = ExtResource("3_nn7ya")
+
+[node name="GoBackButton" type="Button" parent="GoBackButtonBackground"]
+layout_mode = 0
+offset_right = 458.0
+offset_bottom = 62.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 35
+text = "Go back
+"
+flat = true
+
+[connection signal="pressed" from="GoUpTextBackground/KeyBindGoUpBackground/KeyBindGoUp" to="." method="_on_key_bind_go_up_pressed"]
+[connection signal="pressed" from="GoDownTextBackground/KeyBindGoDownBackground/KeyBindGoDown" to="." method="_on_key_bind_go_down_pressed"]
+[connection signal="pressed" from="GoLeftTextBackground2/KeyBindGoLeftBackground2/KeyBindGoLeft" to="." method="_on_key_bind_go_left_pressed"]
+[connection signal="pressed" from="GoRightTextBackground3/KeyBindGoRightBackground2/KeyBindGoRight" to="." method="_on_key_bind_go_right_pressed"]
+[connection signal="pressed" from="UseItemTextBackground4/KeyBindUseItemBackground2/KeyBindUseItem" to="." method="_on_key_bind_use_item_pressed"]
+[connection signal="pressed" from="GoBackButtonBackground/GoBackButton" to="." method="_on_go_back_button_pressed"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b1ffw7jmhwjax"
+path="res://.godot/imported/Hit_flesh1.mp3-f63db8d1095d2db97ecdb296f76d7463.mp3str"
+
+[deps]
+
+source_file="res://assets/SFX-Music/entity/taking dmg/Hit_flesh1.mp3"
+dest_files=["res://.godot/imported/Hit_flesh1.mp3-f63db8d1095d2db97ecdb296f76d7463.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

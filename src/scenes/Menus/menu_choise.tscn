@@ -1,0 +1,131 @@
+[gd_scene load_steps=4 format=3 uid="uid://084axtfvc8yb"]
+
+[ext_resource type="Script" uid="uid://bdber7cyelykt" path="res://scripts/Menus_scripts/menu_choise.gd" id="1_d5c8d"]
+[ext_resource type="Texture2D" uid="uid://2heibf8x2qxp" path="res://assets/Menu Backgrounds/backgroud_options.png" id="2_ejbxi"]
+[ext_resource type="Texture2D" uid="uid://rftak2xrstg2" path="res://assets/ui/button_background_2.png" id="3_62b01"]
+
+[node name="Menuchoise" type="Node2D"]
+script = ExtResource("1_d5c8d")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -9.0
+offset_top = -1.0
+offset_right = 1157.8889
+offset_bottom = 652.0
+texture = ExtResource("2_ejbxi")
+expand_mode = 1
+
+[node name="account" type="Label" parent="."]
+offset_left = 793.0
+offset_top = 2.0
+offset_right = 1150.0
+offset_bottom = 42.0
+horizontal_alignment = 2
+
+[node name="ReturnButton" type="Sprite2D" parent="."]
+position = Vector2(162, 582)
+texture = ExtResource("3_62b01")
+
+[node name="Return_Button" type="Button" parent="ReturnButton"]
+top_level = true
+light_mask = 5
+visibility_layer = 5
+offset_left = 50.0
+offset_top = 552.0
+offset_right = 276.0
+offset_bottom = 611.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 24
+text = "Return"
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayButton" type="Sprite2D" parent="."]
+position = Vector2(595, 226)
+texture = ExtResource("3_62b01")
+
+[node name="Play_Button" type="Button" parent="PlayButton"]
+top_level = true
+anchors_preset = -1
+anchor_top = -0.0030864198
+anchor_right = 0.0034722222
+anchor_bottom = -0.0030864198
+offset_left = 481.0
+offset_top = 197.0
+offset_right = 706.0
+offset_bottom = 260.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 24
+text = "Play"
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="GlossaryButton" type="Sprite2D" parent="."]
+position = Vector2(595, 292)
+texture = ExtResource("3_62b01")
+
+[node name="Glossary_Button" type="Button" parent="GlossaryButton"]
+offset_left = -113.0
+offset_top = -29.0
+offset_right = 114.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 24
+text = "Glossary"
+flat = true
+
+[node name="StatsButton" type="Sprite2D" parent="."]
+position = Vector2(595, 357)
+texture = ExtResource("3_62b01")
+
+[node name="StatsButton" type="Button" parent="StatsButton"]
+offset_left = -114.0
+offset_top = -30.0
+offset_right = 111.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 24
+text = "Statistics"
+flat = true
+
+[node name="ScoreBoardButton" type="Sprite2D" parent="."]
+position = Vector2(595, 423)
+texture = ExtResource("3_62b01")
+
+[node name="ScoreboardButton" type="Button" parent="ScoreBoardButton"]
+offset_left = -114.0
+offset_top = -30.0
+offset_right = 111.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 24
+text = "Scoreboard"
+flat = true
+
+[connection signal="pressed" from="ReturnButton/Return_Button" to="." method="_on_return_button_pressed"]
+[connection signal="pressed" from="PlayButton/Play_Button" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="GlossaryButton/Glossary_Button" to="." method="_on_glossary_button_pressed"]
+[connection signal="pressed" from="StatsButton/StatsButton" to="." method="_on_stats_button_pressed"]
+[connection signal="pressed" from="ScoreBoardButton/ScoreboardButton" to="." method="_on_scoreboard_button_pressed"]

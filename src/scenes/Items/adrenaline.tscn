@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://bih7i624ohbav"]
+
+[ext_resource type="Script" uid="uid://c10vfrnxr653v" path="res://scripts/Items_scripts/adrenaline.gd" id="1_rs34y"]
+[ext_resource type="Texture2D" uid="uid://ctrwklpyqvh7s" path="res://assets/Items/Adrenaline.png" id="2_rs34y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbr32"]
+size = Vector2(18, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q7vv4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_rs34y")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="adrenaline" type="Area2D"]
+collision_mask = 4
+script = ExtResource("1_rs34y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_lbr32")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_q7vv4")
+
+[node name="price_text" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = 10.0
+offset_right = 19.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

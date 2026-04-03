@@ -1,0 +1,306 @@
+[gd_scene load_steps=13 format=3 uid="uid://caf1n2kg5fqpg"]
+
+[ext_resource type="Script" uid="uid://dlauy1lv0d5g7" path="res://scripts/game.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://d3uc4otl6iwdx" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://da51svl05pidq" path="res://scenes/hud.tscn" id="3_lbhrr"]
+[ext_resource type="Script" uid="uid://b3yiankwobc3f" path="res://scripts/resume_button.gd" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://c5ar6v1d2ks6n" path="res://scripts/quit_button.gd" id="5_p57ef"]
+[ext_resource type="Script" uid="uid://bokmndc1w0gsw" path="res://scripts/options_button.gd" id="6_u5sy4"]
+[ext_resource type="Texture2D" uid="uid://rftak2xrstg2" path="res://assets/ui/button_background_2.png" id="7_u5sy4"]
+[ext_resource type="Script" uid="uid://dghmt6gle7sbi" path="res://scripts/go_back_button.gd" id="8_gee14"]
+[ext_resource type="Script" uid="uid://cqrn7ngf8kypm" path="res://scripts/music_slider2.gd" id="9_vtaks"]
+[ext_resource type="Script" uid="uid://ba8buujcepimg" path="res://scripts/sound_slider2.gd" id="10_kvpfn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iywne"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbhrr"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="Game" type="Node2D"]
+position = Vector2(304, 176)
+script = ExtResource("1_lnu2h")
+
+[node name="player" parent="." groups=["player"] instance=ExtResource("1_uwrxv")]
+top_level = true
+light_mask = 1
+visibility_layer = 1023
+position = Vector2(304, 176)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -18)
+zoom = Vector2(2, 2)
+
+[node name="Hud" parent="." instance=ExtResource("3_lbhrr")]
+offset_left = -199.0
+offset_top = -157.0
+offset_right = -199.0
+offset_bottom = -157.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PauseOverlay" type="ColorRect" parent="."]
+top_level = true
+light_mask = 0
+offset_left = -4.0
+offset_top = -15.0
+offset_right = 610.0
+offset_bottom = 346.0
+color = Color(0, 0, 0, 0.5176471)
+
+[node name="ResumeButton" type="Button" parent="."]
+process_mode = 2
+top_level = true
+offset_left = 269.0
+offset_top = 72.0
+offset_right = 339.0
+offset_bottom = 103.0
+focus_mode = 0
+theme_override_colors/font_pressed_color = Color(0.28235295, 0.28235295, 0.28235295, 1)
+theme_override_colors/font_hover_color = Color(0.50534433, 0.505344, 0.5053441, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.28235295, 0.28235295, 0.28235295, 1)
+theme_override_styles/pressed = SubResource("StyleBoxFlat_iywne")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lbhrr")
+text = "Resume"
+script = ExtResource("4_lbhrr")
+
+[node name="PauseTimer" type="Timer" parent="."]
+process_mode = 2
+wait_time = 0.1
+
+[node name="QuitButton" type="Button" parent="."]
+process_mode = 2
+top_level = true
+offset_left = 226.0
+offset_top = 217.0
+offset_right = 382.0
+offset_bottom = 248.0
+focus_mode = 0
+theme_override_colors/font_pressed_color = Color(0.28235295, 0.28235295, 0.28235295, 1)
+theme_override_colors/font_hover_color = Color(0.50534433, 0.505344, 0.5053441, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.28235295, 0.28235295, 0.28235295, 1)
+theme_override_styles/pressed = SubResource("StyleBoxFlat_iywne")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lbhrr")
+text = "Quit to main menu"
+script = ExtResource("5_p57ef")
+
+[node name="AreYouSureButton" type="Button" parent="QuitButton"]
+process_mode = 2
+top_level = true
+layout_mode = 0
+offset_left = 226.0
+offset_top = 118.0
+offset_right = 382.0
+offset_bottom = 149.0
+focus_mode = 0
+theme_override_colors/font_pressed_color = Color(0.28235295, 0.28235295, 0.28235295, 1)
+theme_override_colors/font_hover_color = Color(0.50534433, 0.505344, 0.5053441, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.28235295, 0.28235295, 0.28235295, 1)
+theme_override_styles/pressed = SubResource("StyleBoxFlat_iywne")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lbhrr")
+text = "Quit to main menu"
+
+[node name="GoBackButton" type="Button" parent="QuitButton"]
+process_mode = 2
+top_level = true
+layout_mode = 0
+offset_left = 254.0
+offset_top = 217.0
+offset_right = 354.0
+offset_bottom = 248.0
+focus_mode = 0
+theme_override_colors/font_pressed_color = Color(0.28235295, 0.28235295, 0.28235295, 1)
+theme_override_colors/font_hover_color = Color(0.50534433, 0.505344, 0.5053441, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.28235295, 0.28235295, 0.28235295, 1)
+theme_override_styles/pressed = SubResource("StyleBoxFlat_iywne")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lbhrr")
+text = "Go back"
+
+[node name="aysButton" type="Button" parent="QuitButton"]
+process_mode = 2
+top_level = true
+layout_mode = 0
+offset_left = 182.0
+offset_top = 72.0
+offset_right = 426.0
+offset_bottom = 103.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+theme_override_colors/font_focus_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+theme_override_colors/font_pressed_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+theme_override_colors/font_hover_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+theme_override_styles/pressed = SubResource("StyleBoxFlat_iywne")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lbhrr")
+text = "Are you sure you want to quit?"
+
+[node name="OptionsButton" type="Button" parent="."]
+process_mode = 2
+top_level = true
+offset_left = 269.0
+offset_top = 118.0
+offset_right = 339.0
+offset_bottom = 149.0
+focus_mode = 0
+theme_override_colors/font_pressed_color = Color(0.28235295, 0.28235295, 0.28235295, 1)
+theme_override_colors/font_hover_color = Color(0.50534433, 0.505344, 0.5053441, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.28235295, 0.28235295, 0.28235295, 1)
+theme_override_styles/pressed = SubResource("StyleBoxFlat_iywne")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lbhrr")
+text = "Options"
+script = ExtResource("6_u5sy4")
+
+[node name="GameTime" type="Timer" parent="."]
+autostart = true
+
+[node name="GameTimeLabel" type="Label" parent="."]
+offset_left = -288.0
+offset_top = -82.0
+offset_right = -226.0
+offset_bottom = -68.0
+theme_override_font_sizes/font_size = 10
+text = "00:00:00"
+horizontal_alignment = 1
+
+[node name="ElapsedTimeLabel" type="Label" parent="."]
+offset_left = -288.0
+offset_top = -100.0
+offset_right = -226.0
+offset_bottom = -77.0
+theme_override_font_sizes/font_size = 10
+text = "Elapsed time"
+
+[node name="OptionsOverlay" type="ColorRect" parent="."]
+process_mode = 3
+visible = false
+top_level = true
+light_mask = 0
+offset_left = -4.0
+offset_top = -15.0
+offset_right = 610.0
+offset_bottom = 346.0
+color = Color(0, 0, 0, 1)
+
+[node name="GoBackButtonTexture" type="TextureRect" parent="OptionsOverlay"]
+top_level = true
+layout_mode = 0
+offset_left = 242.0
+offset_top = 268.0
+offset_right = 364.0
+offset_bottom = 299.0
+texture = ExtResource("7_u5sy4")
+expand_mode = 1
+
+[node name="GoBackButton" type="Button" parent="OptionsOverlay/GoBackButtonTexture"]
+process_mode = 3
+top_level = true
+layout_mode = 0
+offset_left = 242.0
+offset_top = 265.0
+offset_right = 364.0
+offset_bottom = 301.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/pressed = SubResource("StyleBoxFlat_iywne")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lbhrr")
+text = "Go Back
+"
+flat = true
+script = ExtResource("8_gee14")
+
+[node name="MusicTexture" type="TextureRect" parent="OptionsOverlay"]
+top_level = true
+layout_mode = 0
+offset_left = 76.0
+offset_top = 94.0
+offset_right = 199.0
+offset_bottom = 127.0
+texture = ExtResource("7_u5sy4")
+expand_mode = 1
+
+[node name="MusicLabel" type="Label" parent="OptionsOverlay/MusicTexture"]
+layout_mode = 0
+offset_right = 123.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Music"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SoundTexture" type="TextureRect" parent="OptionsOverlay"]
+top_level = true
+layout_mode = 0
+offset_left = 76.0
+offset_top = 177.0
+offset_right = 199.0
+offset_bottom = 210.0
+texture = ExtResource("7_u5sy4")
+expand_mode = 1
+
+[node name="SoundLabel" type="Label" parent="OptionsOverlay/SoundTexture"]
+layout_mode = 0
+offset_right = 123.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Sound"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="OptionsOverlay"]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 109.0
+offset_right = 534.0
+offset_bottom = 142.0
+max_value = 1.0
+step = 0.1
+value = 1.0
+script = ExtResource("9_vtaks")
+
+[node name="SoundSlider" type="HSlider" parent="OptionsOverlay"]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 192.0
+offset_right = 534.0
+offset_bottom = 225.0
+max_value = 1.0
+step = 0.1
+value = 1.0
+script = ExtResource("10_kvpfn")
+
+[connection signal="pressed" from="ResumeButton" to="ResumeButton" method="_on_pressed"]
+[connection signal="timeout" from="PauseTimer" to="." method="_on_pause_timer_timeout"]
+[connection signal="pressed" from="QuitButton" to="QuitButton" method="_on_pressed"]
+[connection signal="pressed" from="QuitButton/AreYouSureButton" to="QuitButton" method="_on_are_you_sure_button_pressed"]
+[connection signal="pressed" from="QuitButton/AreYouSureButton" to="QuitButton/AreYouSureButton" method="_on_pressed"]
+[connection signal="pressed" from="QuitButton/GoBackButton" to="QuitButton" method="_on_go_back_button_pressed"]
+[connection signal="pressed" from="QuitButton/GoBackButton" to="QuitButton/GoBackButton" method="_on_pressed"]
+[connection signal="pressed" from="OptionsButton" to="OptionsButton" method="_on_pressed"]
+[connection signal="timeout" from="GameTime" to="." method="_on_game_time_timeout"]
+[connection signal="pressed" from="OptionsOverlay/GoBackButtonTexture/GoBackButton" to="OptionsOverlay/GoBackButtonTexture/GoBackButton" method="_on_pressed"]
+[connection signal="value_changed" from="OptionsOverlay/MusicSlider" to="OptionsOverlay/MusicSlider" method="_on_value_changed"]
+[connection signal="value_changed" from="OptionsOverlay/SoundSlider" to="OptionsOverlay/SoundSlider" method="_on_value_changed"]

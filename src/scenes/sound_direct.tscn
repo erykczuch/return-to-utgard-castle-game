@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dhva3gagie203"]
+
+[ext_resource type="Script" uid="uid://bi2kfw5bgo45k" path="res://scripts/sound_direct.gd" id="1_ud2qw"]
+
+[node name="SoundDirect" type="AudioStreamPlayer2D"]
+process_mode = 3
+bus = &"sound"
+script = ExtResource("1_ud2qw")

@@ -1,0 +1,121 @@
+[gd_scene load_steps=8 format=3 uid="uid://dk4e5oiqili0n"]
+
+[ext_resource type="Script" uid="uid://2kswer6h1gd8" path="res://scenes/Menus/stats_menu.gd" id="1_qp3v2"]
+[ext_resource type="Texture2D" uid="uid://rftak2xrstg2" path="res://assets/ui/button_background_2.png" id="1_ueq8k"]
+[ext_resource type="Texture2D" uid="uid://djagt1lvn3kvv" path="res://assets/characters/enemy.png" id="3_q5el1"]
+[ext_resource type="Texture2D" uid="uid://cqd6txbk44h1t" path="res://assets/characters/enemy1.png" id="4_y6n2a"]
+[ext_resource type="Texture2D" uid="uid://dnfsomko6hg37" path="res://assets/characters/necromorph.png" id="5_m3ss4"]
+[ext_resource type="Texture2D" uid="uid://c0ea0bfuyvg0y" path="res://assets/characters/Barbarian.png" id="6_oxw74"]
+[ext_resource type="Texture2D" uid="uid://c35m467slgfsr" path="res://assets/characters/mimic.png" id="6_q5el1"]
+
+[node name="Stats_menu" type="Node2D"]
+script = ExtResource("1_qp3v2")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1161.0
+offset_bottom = 656.0
+color = Color(0, 0, 0, 1)
+
+[node name="ReturnButtonBackground" type="Sprite2D" parent="."]
+position = Vector2(196, 566)
+texture = ExtResource("1_ueq8k")
+
+[node name="Return_Button" type="Button" parent="ReturnButtonBackground"]
+top_level = true
+offset_left = 86.0
+offset_top = 541.0
+offset_right = 306.0
+offset_bottom = 593.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_pressed_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_colors/font_hover_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 24
+text = "Return"
+flat = true
+metadata/_edit_use_anchors_ = true
+
+[node name="Enemy" type="Sprite2D" parent="."]
+position = Vector2(169, 127)
+scale = Vector2(1.375, 1.375)
+texture = ExtResource("3_q5el1")
+
+[node name="Label" type="Label" parent="Enemy"]
+offset_left = 20.48
+offset_top = -12.16
+offset_right = 60.48
+offset_bottom = 10.84
+
+[node name="Enemy1" type="Sprite2D" parent="."]
+position = Vector2(169.5, 185.5)
+scale = Vector2(1.40625, 1.40625)
+texture = ExtResource("4_y6n2a")
+
+[node name="Label" type="Label" parent="Enemy1"]
+offset_left = 20.48
+offset_top = -12.16
+offset_right = 60.48
+offset_bottom = 10.84
+
+[node name="Necromorph" type="Sprite2D" parent="."]
+position = Vector2(170, 249)
+scale = Vector2(1.4375, 1.4375)
+texture = ExtResource("5_m3ss4")
+
+[node name="Label" type="Label" parent="Necromorph"]
+offset_left = 20.48
+offset_top = -12.16
+offset_right = 60.48
+offset_bottom = 10.84
+
+[node name="Mimic" type="Sprite2D" parent="."]
+position = Vector2(172.00002, 306.00003)
+scale = Vector2(1.46875, 1.46875)
+texture = ExtResource("6_q5el1")
+
+[node name="Label" type="Label" parent="Mimic"]
+offset_left = 20.48
+offset_top = -12.16
+offset_right = 60.48
+offset_bottom = 10.84
+
+[node name="Barbarian" type="Sprite2D" parent="."]
+position = Vector2(172, 370)
+scale = Vector2(1.5625, 1.5625)
+texture = ExtResource("6_oxw74")
+
+[node name="Label" type="Label" parent="Barbarian"]
+offset_left = 20.48
+offset_top = -12.16
+offset_right = 60.48
+offset_bottom = 10.84
+
+[node name="Total_Enemy_Killed" type="Label" parent="."]
+offset_left = 90.0
+offset_top = 431.0
+offset_right = 278.0
+offset_bottom = 482.0
+
+[node name="Total_items_col" type="Label" parent="."]
+offset_left = 796.0
+offset_top = 436.0
+offset_right = 957.0
+offset_bottom = 472.0
+horizontal_alignment = 1
+
+[node name="Wins" type="Label" parent="."]
+offset_left = 796.0
+offset_top = 136.0
+offset_right = 957.0
+offset_bottom = 172.0
+horizontal_alignment = 1
+
+[node name="Total_games" type="Label" parent="."]
+offset_left = 796.0
+offset_top = 286.0
+offset_right = 957.0
+offset_bottom = 322.0
+horizontal_alignment = 1
+
+[connection signal="pressed" from="ReturnButtonBackground/Return_Button" to="." method="_on_return_button_pressed"]

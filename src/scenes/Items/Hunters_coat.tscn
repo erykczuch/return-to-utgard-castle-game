@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://dqpbrdh0swlua"]
+
+[ext_resource type="Script" uid="uid://djbmpn3coko7t" path="res://scripts/Items_scripts/hunters_coat.gd" id="1_i68x8"]
+[ext_resource type="Texture2D" uid="uid://csq2x2qlhtoxc" path="res://assets/Items/Hunters_coat.png" id="2_iroey"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xqoai"]
+size = Vector2(20, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7b7q6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_iroey")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Hunters_coat" type="Area2D"]
+collision_mask = 4
+script = ExtResource("1_i68x8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_xqoai")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_7b7q6")
+
+[node name="price_text" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = 10.0
+offset_right = 19.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

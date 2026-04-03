@@ -1,0 +1,250 @@
+[gd_scene load_steps=26 format=3 uid="uid://da51svl05pidq"]
+
+[ext_resource type="Texture2D" uid="uid://pck256aa5nao" path="res://assets/ui/zycie.png" id="1_ahhtf"]
+[ext_resource type="Script" uid="uid://bq26ywfebjjg7" path="res://scripts/hud.gd" id="1_oo0fn"]
+[ext_resource type="Texture2D" uid="uid://bug816pbjmyyt" path="res://assets/Items/coin.png" id="3_5ysmq"]
+[ext_resource type="Texture2D" uid="uid://b6lwdq02exe3b" path="res://assets/ui/zycie_pol.png" id="3_mphia"]
+[ext_resource type="Texture2D" uid="uid://cdaki3c1c8cqu" path="res://assets/ui/empty_health.png" id="4_6fi6k"]
+[ext_resource type="Texture2D" uid="uid://3vflasfou16n" path="res://assets/ui/armor_hud.png" id="5_uo2fv"]
+[ext_resource type="Texture2D" uid="uid://d1ss7mkghia31" path="res://assets/ui/reload_ready.png" id="7_0i1j5"]
+[ext_resource type="Texture2D" uid="uid://cseuld47kr6ig" path="res://assets/ui/minimap_room.png" id="9_apjy4"]
+[ext_resource type="Texture2D" uid="uid://btwyp7uwequnc" path="res://assets/ui/minimap_room_end.png" id="10_5n1hp"]
+[ext_resource type="Texture2D" uid="uid://csktqi82cj7wr" path="res://assets/ui/Direction_arrow.png" id="11_0m4u7"]
+[ext_resource type="Texture2D" uid="uid://tspu1osxo4u" path="res://assets/ui/minimap_room_shop.png" id="11_eld54"]
+[ext_resource type="Texture2D" uid="uid://bursh7vhtat4w" path="res://assets/ui/minimap_room_start.png" id="12_3swnk"]
+[ext_resource type="Texture2D" uid="uid://df234eqqq0am" path="res://assets/ui/minimap_room_not_entered.png" id="13_5n1hp"]
+[ext_resource type="Texture2D" uid="uid://bnmusvsge6bk5" path="res://assets/ui/minimap_room_shop_not_entered.png" id="14_3swnk"]
+[ext_resource type="Texture2D" uid="uid://cyd7vi81qu4wg" path="res://assets/ui/minimap_room_end_not_entered.png" id="15_qkknv"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hd3ao"]
+texture = ExtResource("7_0i1j5")
+texture_region_size = Vector2i(5, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_eld54"]
+tile_size = Vector2i(5, 32)
+physics_layer_0/collision_layer = 1
+sources/7 = SubResource("TileSetAtlasSource_hd3ao")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qkknv"]
+texture = ExtResource("9_apjy4")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uxdf7"]
+texture = ExtResource("10_5n1hp")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5357l"]
+texture = ExtResource("11_eld54")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iypfu"]
+texture = ExtResource("12_3swnk")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eld54"]
+texture = ExtResource("13_5n1hp")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qpprf"]
+texture = ExtResource("14_3swnk")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3xg78"]
+texture = ExtResource("15_qkknv")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_qpprf"]
+tile_size = Vector2i(8, 8)
+sources/0 = SubResource("TileSetAtlasSource_qkknv")
+sources/1 = SubResource("TileSetAtlasSource_uxdf7")
+sources/2 = SubResource("TileSetAtlasSource_5357l")
+sources/3 = SubResource("TileSetAtlasSource_iypfu")
+sources/4 = SubResource("TileSetAtlasSource_eld54")
+sources/5 = SubResource("TileSetAtlasSource_qpprf")
+sources/6 = SubResource("TileSetAtlasSource_3xg78")
+
+[node name="Hud" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_oo0fn")
+metadata/_edit_horizontal_guides_ = [-76.0]
+
+[node name="Heart1" type="Sprite2D" parent="."]
+light_mask = 1023
+visibility_layer = 1023
+position = Vector2(-28, -4)
+texture = ExtResource("1_ahhtf")
+
+[node name="Heart2" type="Sprite2D" parent="."]
+light_mask = 9
+visibility_layer = 9
+position = Vector2(-3, -4)
+texture = ExtResource("1_ahhtf")
+
+[node name="Heart3" type="Sprite2D" parent="."]
+light_mask = 9
+visibility_layer = 9
+position = Vector2(22, -4)
+texture = ExtResource("1_ahhtf")
+
+[node name="Heart4" type="Sprite2D" parent="."]
+light_mask = 9
+visibility_layer = 9
+position = Vector2(47, -4)
+texture = ExtResource("1_ahhtf")
+
+[node name="Heart5" type="Sprite2D" parent="."]
+light_mask = 9
+visibility_layer = 9
+position = Vector2(72, -4)
+texture = ExtResource("1_ahhtf")
+
+[node name="Heart6" type="Sprite2D" parent="."]
+light_mask = 9
+visibility_layer = 9
+position = Vector2(97, -4)
+texture = ExtResource("1_ahhtf")
+
+[node name="half_heart1" type="Sprite2D" parent="."]
+position = Vector2(-28, -4)
+texture = ExtResource("3_mphia")
+
+[node name="half_heart2" type="Sprite2D" parent="."]
+position = Vector2(-3, -4)
+texture = ExtResource("3_mphia")
+
+[node name="half_heart3" type="Sprite2D" parent="."]
+position = Vector2(22, -4)
+texture = ExtResource("3_mphia")
+
+[node name="half_heart4" type="Sprite2D" parent="."]
+position = Vector2(47, -4)
+texture = ExtResource("3_mphia")
+
+[node name="half_heart5" type="Sprite2D" parent="."]
+position = Vector2(72, -4)
+texture = ExtResource("3_mphia")
+
+[node name="half_heart6" type="Sprite2D" parent="."]
+position = Vector2(97, -4)
+texture = ExtResource("3_mphia")
+
+[node name="Coins" type="Sprite2D" parent="."]
+light_mask = 9
+visibility_layer = 9
+position = Vector2(378, -4)
+texture = ExtResource("3_5ysmq")
+
+[node name="CoinAmount" type="Label" parent="Coins"]
+offset_left = 16.0
+offset_top = -12.0
+offset_right = 56.0
+offset_bottom = 12.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Empty_heart1" type="Sprite2D" parent="."]
+position = Vector2(-28, -4)
+texture = ExtResource("4_6fi6k")
+
+[node name="Empty_heart2" type="Sprite2D" parent="."]
+position = Vector2(-3, -4)
+texture = ExtResource("4_6fi6k")
+
+[node name="Empty_heart3" type="Sprite2D" parent="."]
+position = Vector2(22, -4)
+texture = ExtResource("4_6fi6k")
+
+[node name="Empty_heart4" type="Sprite2D" parent="."]
+position = Vector2(47, -4)
+texture = ExtResource("4_6fi6k")
+
+[node name="Empty_heart5" type="Sprite2D" parent="."]
+position = Vector2(72, -4)
+texture = ExtResource("4_6fi6k")
+
+[node name="Empty_heart6" type="Sprite2D" parent="."]
+position = Vector2(97, -4)
+texture = ExtResource("4_6fi6k")
+
+[node name="Armor" type="Sprite2D" parent="."]
+position = Vector2(-63, -4)
+texture = ExtResource("5_uo2fv")
+
+[node name="ArmorAmount" type="Label" parent="Armor"]
+offset_left = -10.0
+offset_top = -6.0
+offset_right = 10.0
+offset_bottom = 13.0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Active_Item" type="Sprite2D" parent="."]
+position = Vector2(144, -3)
+
+[node name="Active_Item_usage" type="Label" parent="Active_Item"]
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 51.0
+offset_bottom = 11.0
+metadata/_edit_use_anchors_ = true
+
+[node name="FPSCounter" type="Label" parent="."]
+layout_mode = 0
+offset_left = -81.0
+offset_top = 32.0
+offset_right = -41.0
+offset_bottom = 55.0
+theme_override_font_sizes/font_size = 10
+
+[node name="Direction_projectile" type="Sprite2D" parent="."]
+position = Vector2(228, -3)
+texture = ExtResource("11_0m4u7")
+
+[node name="Weapon" type="Sprite2D" parent="."]
+position = Vector2(279, -3)
+
+[node name="Spell" type="Sprite2D" parent="."]
+position = Vector2(331, -3)
+
+[node name="TileMap2" type="TileMap" parent="."]
+top_level = true
+light_mask = 4
+visibility_layer = 4
+z_index = -10
+position = Vector2(296, 31)
+tile_set = SubResource("TileSet_eld54")
+format = 2
+layer_0/name = "Layer1"
+
+[node name="TileMap" type="TileMap" parent="."]
+position = Vector2(456, 8)
+tile_set = SubResource("TileSet_qpprf")
+format = 2
+
+[node name="boss_healthbar_background" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -47.0
+offset_top = 273.0
+offset_right = 445.0
+offset_bottom = 300.0
+color = Color(0, 0, 0, 1)
+
+[node name="Boss_health" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -44.0
+offset_top = 276.0
+offset_right = 442.0
+offset_bottom = 297.0
+color = Color(0.55952334, 8.904189e-07, 3.3691526e-07, 1)
