@@ -10,7 +10,7 @@ Project was moved from a private AGH repository.
 * [Features](#features)
 * [Gameplay](#gameplay)
 * [Built with](#built-with)
-* [Credits & License](#credits-&-license)
+* [Credits and License](#credits-and-license)
 
 ## Project and story description
 
@@ -57,42 +57,61 @@ to the Miasma plaguing the world, the source of which is the sudden reawakening 
 * Screenshots from the game
 
 ![Main menu](images/menu.png)
+Main menu
 
-![Login menu](login_screen/menu.png)
+![Login menu](images/login_screen.png)
+Login menu
 
 ![Glossary](images/glossary.png)
+Glossary
 
 ![Statistics](images/statistics.png)
+Statistics
 
 ![Starting room featuring a player](images/starting_room.png)
+Starting room featuring a player
 
 ![Basic room featuring two enemies](images/room_one.png)
+Basic room featuring two enemies
 
 ![Player attacking with a sword](images/sword.png)
+Player attacking with a sword
 
 ![Player attacking with a dagger](images/dagger.png)
+Player attacking with a dagger
 
 ![Player attacking with a fireball](images/fireball.png)
+Player attacking with a fireball
 
 ![Player attacking with a magic bolt](images/magic_bolt.png)
+Player attacking with a magic bolt
 
 ![Player attacking with a lightning strike](images/lightning_strike.png)
+Player attacking with a lightning strike
 
 ![Shop featuring a vendor and items to buy](images/shop.png)
+Shop featuring a vendor and items to buy
 
 ![Final room on floors 1 & 2](images/final_room_floor1_2.png)
+Final room on floors 1 & 2
 
 ![Final room on floors 1 & 2 after defeating all of the enemies](images/open_stairs_final_room.png)
+Final room on floors 1 & 2 after defeating all of the enemies
 
 ![Room on the 2nd floor](images/room_floor_2.png)
+Room on the 2nd floor
 
 ![Room on the 3rd floor](images/room_floor_3.png)
+Room on the 3rd floor
 
 ![Final room in the game featuring a boss](images/boss_room.png)
+Final room in the game featuring a boss
 
 ![Death screen](images/dead.png)
+Death screen
 
 ![Victory screen](images/win.png)
+Victory screen
 
 ## Built with
 
@@ -105,7 +124,7 @@ The project was created by using:
 	* GitHub
 	* ChatGPT - less than 5% of the project
 	
-## Credits & License
+## Credits and License
 
 * Team
 	* Eryk Czuchnowski - lead developer
