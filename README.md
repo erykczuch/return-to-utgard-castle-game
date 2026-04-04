@@ -134,6 +134,8 @@ The project was created by using:
 	
 * Assets
 	* all images were created by our team. Some are based on pre-existing IPs.
-	* sounds are copyright free and were taken from sites such as
+	* sounds were taken from sites such as
 	https://pixabay.com/sound-effects/
-	https://www.myinstants.com/en/index/us/
+	https://elevenlabs.io/sound-effects
+	* Music track: Medieval Ambient by DeusLower
+		* Source https://pixabay.com/music/ambient-medieval-ambient-236809/
